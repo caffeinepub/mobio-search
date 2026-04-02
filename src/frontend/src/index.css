@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep navy page background */
+    --background: 0.12 0.035 240;
+    --foreground: 0.97 0.005 240;
+
+    /* Card backgrounds - white */
+    --card: 0.99 0.002 240;
+    --card-foreground: 0.15 0.025 240;
+
+    /* Popover */
+    --popover: 0.99 0.002 240;
+    --popover-foreground: 0.15 0.025 240;
+
+    /* Primary: teal accent */
+    --primary: 0.62 0.13 195;
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary */
+    --secondary: 0.18 0.04 240;
+    --secondary-foreground: 0.85 0.01 240;
+
+    /* Muted */
+    --muted: 0.92 0.01 240;
+    --muted-foreground: 0.52 0.03 240;
+
+    /* Accent: light teal */
+    --accent: 0.72 0.1 195;
+    --accent-foreground: 0.99 0 0;
+
+    /* Destructive */
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.99 0 0;
+
+    /* Border */
+    --border: 0.88 0.02 240;
+    --input: 0.88 0.02 240;
+    --ring: 0.62 0.13 195;
+
+    /* Charts */
+    --chart-1: 0.62 0.13 195;
+    --chart-2: 0.58 0.18 150;
+    --chart-3: 0.65 0.2 25;
+    --chart-4: 0.72 0.18 280;
+    --chart-5: 0.68 0.2 60;
+
+    /* Sidebar */
+    --sidebar: 0.99 0.002 240;
+    --sidebar-foreground: 0.15 0.025 240;
+    --sidebar-primary: 0.62 0.13 195;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.01 240;
+    --sidebar-accent-foreground: 0.15 0.025 240;
+    --sidebar-border: 0.88 0.02 240;
+    --sidebar-ring: 0.62 0.13 195;
+
+    /* Custom Mobio tokens */
+    --navy-deep: 0.1 0.04 240;
+    --navy-card: 0.14 0.04 240;
+    --navy-header: 0.16 0.045 240;
+    --teal-cta: 0.62 0.13 195;
+    --teal-hover: 0.56 0.14 195;
+    --teal-light: 0.78 0.08 195;
+    --status-online: 0.7 0.22 145;
+    --status-offline: 0.65 0.2 30;
+    --status-stolen: 0.58 0.22 25;
+    --status-recovered: 0.65 0.14 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", "Figtree", system-ui, sans-serif;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+@layer utilities {
+  .navy-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.1 0.04 240) 0%,
+      oklch(0.15 0.05 235) 100%
+    );
+  }
+
+  .hero-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.08 0.04 242) 0%,
+      oklch(0.13 0.05 238) 60%,
+      oklch(0.11 0.04 235) 100%
+    );
+    position: relative;
+  }
+
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(
+      circle,
+      oklch(0.3 0.03 240 / 0.15) 1px,
+      transparent 1px
+    );
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+
+  .card-white {
+    background: oklch(0.99 0.002 240);
+    border-radius: 0.875rem;
+    box-shadow: 0 4px 24px oklch(0.05 0.04 240 / 0.5);
+  }
+
+  .btn-teal {
+    background: oklch(var(--teal-cta));
+    color: white;
+    font-weight: 600;
+    border-radius: 0.625rem;
+    transition: background 0.2s ease;
+  }
+
+  .btn-teal:hover {
+    background: oklch(var(--teal-hover));
+  }
+
+  .status-pill-online {
+    background: oklch(0.7 0.22 145 / 0.15);
+    color: oklch(0.7 0.22 145);
+    border: 1px solid oklch(0.7 0.22 145 / 0.3);
+  }
+
+  .status-pill-offline {
+    background: oklch(0.65 0.2 30 / 0.15);
+    color: oklch(0.65 0.2 30);
+    border: 1px solid oklch(0.65 0.2 30 / 0.3);
+  }
+
+  .status-pill-stolen {
+    background: oklch(0.58 0.22 25 / 0.15);
+    color: oklch(0.58 0.22 25);
+    border: 1px solid oklch(0.58 0.22 25 / 0.3);
+  }
+
+  .status-pill-recovered {
+    background: oklch(0.65 0.14 195 / 0.15);
+    color: oklch(0.65 0.14 195);
+    border: 1px solid oklch(0.65 0.14 195 / 0.3);
+  }
+}
